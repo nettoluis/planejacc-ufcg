@@ -12,8 +12,8 @@ export const MessageModal = {
   setup(props) {
     const style = computed(() =>
       props.variant === 'warning'
-        ? { icon: '⚠️', accent: 'border-orange-400', iconBg: 'bg-orange-100 text-orange-600' }
-        : { icon: 'ℹ️', accent: 'border-blue-400', iconBg: 'bg-blue-100 text-blue-600' }
+        ? { icon: '⚠️', iconBg: 'bg-amber-100' }
+        : { icon: 'ℹ️', iconBg: 'bg-brand-50' }
     );
     return { style };
   },
@@ -21,29 +21,27 @@ export const MessageModal = {
     <transition name="modal-fade">
       <div
         v-if="open"
-        class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40"
+        class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/45 backdrop-blur-sm"
         @click.self="$emit('close')"
       >
-        <div class="bg-white rounded-lg shadow-xl max-w-md w-full border-t-4 overflow-hidden" :class="style.accent">
-          <div class="p-5">
-            <div class="flex items-start gap-3">
-              <span
-                class="text-xl leading-none rounded-full w-9 h-9 flex items-center justify-center shrink-0"
-                :class="style.iconBg"
-              >{{ style.icon }}</span>
-              <div class="flex-1 min-w-0">
-                <h3 class="font-bold text-gray-800 text-lg mb-1">{{ title }}</h3>
-                <p class="text-sm text-gray-600 whitespace-pre-line">{{ message }}</p>
-                <ul v-if="items.length" class="mt-2 space-y-1 text-sm text-gray-600 list-disc list-inside">
-                  <li v-for="(item, i) in items" :key="i">{{ item }}</li>
-                </ul>
-              </div>
+        <div role="alertdialog" aria-modal="true" :aria-label="title" class="w-full max-w-md overflow-hidden rounded-2xl bg-white shadow-2xl ring-1 ring-slate-900/5">
+          <div class="flex gap-4 p-5 sm:p-6">
+            <span
+              class="flex items-center justify-center w-10 h-10 rounded-xl text-lg leading-none shrink-0"
+              :class="style.iconBg"
+            >{{ style.icon }}</span>
+            <div class="flex-1 min-w-0">
+              <h3 class="font-bold text-slate-900 text-lg leading-snug">{{ title }}</h3>
+              <p class="mt-1.5 text-sm text-slate-600 leading-relaxed whitespace-pre-line">{{ message }}</p>
+              <ul v-if="items.length" class="mt-3 space-y-1.5 text-sm text-slate-600">
+                <li v-for="(item, i) in items" :key="i" class="flex gap-2"><span class="mt-2 w-1 h-1 rounded-full bg-slate-400 shrink-0"></span><span>{{ item }}</span></li>
+              </ul>
             </div>
           </div>
-          <div class="bg-gray-50 px-5 py-3 flex justify-end">
+          <div class="flex justify-end px-5 sm:px-6 py-3.5 bg-slate-50 border-t border-slate-100">
             <button
               @click="$emit('close')"
-              class="bg-blue-600 text-white px-4 py-2 rounded font-semibold hover:bg-blue-700 text-sm"
+              class="h-10 px-5 rounded-xl bg-brand-900 hover:bg-brand-800 text-white text-sm font-semibold shadow-sm transition-colors"
             >
               Entendi
             </button>

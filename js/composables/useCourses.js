@@ -294,17 +294,13 @@ export function useCourses() {
     return errors;
   };
 
-  const onDrop = (event, targetSem) => {
-    dragOverSem.value = null;
-    if (!draggedCourse.value) return;
+  const columnOf = (course) => (isInRepo(course) ? REPO : course.customSem);
 
-    const course = draggedCourse.value;
-    const currentCol = isInRepo(course) ? REPO : course.customSem;
-
-    if (currentCol === targetSem) {
-      draggedCourse.value = null;
-      return;
-    }
+  // Single entry point for relocating a course — shared by desktop
+  // drag-and-drop and the mobile arrow / "Mover para…" controls. Shows the
+  // validation modal on failure. Returns true only if the course moved.
+  const moveCourse = (course, targetSem) => {
+    if (!course || columnOf(course) === targetSem) return false;
 
     const errors = checkMove(course, targetSem);
 
@@ -315,10 +311,42 @@ export function useCourses() {
         items: errors,
         variant: 'warning',
       });
-    } else {
-      course.customSem = targetSem === REPO ? null : targetSem;
+      return false;
     }
 
+    course.customSem = targetSem === REPO ? null : targetSem;
+    return true;
+  };
+
+  // The column adjacent to the course's current one, following the board
+  // order (1..N, then the repository), or null at either end.
+  const neighborColumn = (course, delta) => {
+    const cols = columns.value;
+    const idx = cols.indexOf(columnOf(course));
+    const target = cols[idx + delta];
+    return target === undefined ? null : target;
+  };
+
+  const canMoveBy = (course, delta) => neighborColumn(course, delta) !== null;
+
+  // Moves one column left (delta = -1) or right (delta = +1). Returns the
+  // target column on success, or null if it didn't move.
+  const moveCourseBy = (course, delta) => {
+    const target = neighborColumn(course, delta);
+    if (target === null) return null;
+    return moveCourse(course, target) ? target : null;
+  };
+
+  // Total credits placed in a column, ignoring the active filters.
+  const getSemesterCredits = (sem) =>
+    courses
+      .filter((c) => columnOf(c) === sem)
+      .reduce((sum, c) => sum + (Number(c.cr) || 0), 0);
+
+  const onDrop = (event, targetSem) => {
+    dragOverSem.value = null;
+    if (!draggedCourse.value) return;
+    moveCourse(draggedCourse.value, targetSem);
     draggedCourse.value = null;
   };
 
@@ -348,6 +376,12 @@ export function useCourses() {
     onDragStart,
     onDragEnd,
     onDrop,
+    checkMove,
+    columnOf,
+    moveCourse,
+    moveCourseBy,
+    canMoveBy,
+    getSemesterCredits,
     hoveredCourseId,
     relatedCourseIds,
     setHoveredCourse,

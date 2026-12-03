@@ -2,34 +2,123 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Meu Fluxograma - Ciência da Computação UFCG</title>
   <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Shared design tokens — used by both the desktop and mobile UIs.
+    //   brand:  UFCG navy (primary surfaces, active states, buttons)
+    //   accent: amber (highlights, "+" actions, focus accents)
+    //   tipo-*: per-course-type colors (card accents, badges)
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef4ff', 100: '#d9e5ff', 200: '#bcd1fe', 300: '#8eb3fd',
+              400: '#598af9', 500: '#3463f4', 600: '#1e44e9', 700: '#1a33c4',
+              800: '#1b2d9b', 900: '#1c2c7a', 950: '#141b4a',
+            },
+            accent: {
+              50: '#fffbeb', 100: '#fef3c7', 200: '#fde68a', 300: '#fcd34d',
+              400: '#fbbf24', 500: '#f59e0b', 600: '#d97706', 700: '#b45309',
+            },
+            'tipo-obrigatoria': '#1c2c7a',
+            'tipo-optativa': '#7c3aed',
+            'tipo-complementar': '#d97706',
+          },
+        },
+      },
+    };
+  </script>
   <style>
-    /* Custom Scrollbar */
+    /* ---------- Base ---------- */
+    body { background: #eef2f7; -webkit-font-smoothing: antialiased; }
+    :focus-visible { outline: 2px solid #f59e0b; outline-offset: 2px; border-radius: 6px; }
+    [draggable="true"] { user-select: none; }
+    .safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+
+    /* ---------- Shared form field ---------- */
+    .ui-field {
+      display: block; width: 100%; height: 2.5rem; padding: 0 0.75rem;
+      background: #fff; color: #1f2937; font-size: 0.875rem; line-height: 1.25rem;
+      border: 1px solid #cfd8e6; border-radius: 0.75rem;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .ui-field:hover { border-color: #aab7cc; }
+    .ui-field:focus { outline: none; border-color: #3463f4; box-shadow: 0 0 0 3px rgba(52, 99, 244, 0.18); }
+
+    /* ---------- Shared progress meter ---------- */
+    .meter { height: 0.5rem; background: #e6ebf3; border-radius: 999px; overflow: hidden; }
+    .meter > span { display: block; height: 100%; border-radius: 999px; transition: width 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
+
+    /* ---------- Desktop board ---------- */
     .board-container {
-      overflow-x: auto;
-      overflow-y: hidden;
-      display: flex;
-      gap: 1rem;
-      padding-bottom: 1rem;
-      align-items: stretch;
+      display: flex; gap: 0.875rem; align-items: stretch;
+      overflow-x: auto; overflow-y: hidden; padding: 0.25rem 0.25rem 0.75rem;
+      scrollbar-width: thin; scrollbar-color: #c4cddb transparent;
     }
     .semester-col {
-      min-width: 320px;
-      max-width: 320px;
-      height: 100%;
-      border-radius: 0.5rem;
-      padding: 1rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-      transition: background-color 0.2s, border-color 0.2s;
+      flex: 0 0 300px; min-width: 300px; max-width: 300px; height: 100%;
+      display: flex; flex-direction: column; gap: 0.625rem;
+      padding: 0.75rem; border-radius: 1rem;
+      background: #e7ecf4; border: 1px solid #d8e0ec;
+      transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
     }
-    [draggable="true"] {
-      user-select: none;
+    .semester-col.is-repo { background: #f1edfd; border: 1px dashed #b7a3f0; }
+    .semester-col.is-over { background: #dce8ff; border: 2px dashed #3463f4; box-shadow: 0 0 0 4px rgba(52, 99, 244, 0.12); }
+    .semester-col.is-repo.is-over { background: #e9e1ff; border-color: #7c3aed; box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.14); }
+    .col-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.5rem; padding: 0.25rem 0.25rem 0.5rem; flex-shrink: 0; }
+    .col-list {
+      flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 0.5rem;
+      padding: 0.125rem 0.25rem 0.25rem 0.125rem;
+      scrollbar-width: thin; scrollbar-color: #c4cddb transparent;
     }
+    .col-empty {
+      border: 1.5px dashed #c3ccdb; border-radius: 0.875rem; padding: 1.25rem 0.75rem;
+      text-align: center; font-size: 0.8125rem; color: #8592a8;
+    }
+    .icon-btn {
+      display: inline-grid; place-items: center; width: 1.875rem; height: 1.875rem; border-radius: 0.5rem;
+      color: #64748b; transition: background-color 0.15s, color 0.15s;
+    }
+    .icon-btn:hover { background: rgba(255, 255, 255, 0.85); }
+
+    /* ---------- Course card ---------- */
+    .course-card {
+      position: relative; border-radius: 0.875rem; padding: 0.75rem 0.875rem;
+      background: #fff; border: 1px solid #e2e8f0; border-left: 4px solid var(--tipo, #94a3b8);
+      cursor: pointer; transition: box-shadow 0.2s, border-color 0.2s, opacity 0.2s, transform 0.2s, background-color 0.2s;
+    }
+    .course-card:hover { border-color: #cbd5e1; }
+    .course-card:active { cursor: grabbing; }
+    .course-card--obrigatoria { --tipo: #1c2c7a; }
+    .course-card--optativa { --tipo: #7c3aed; }
+    .course-card--complementar { --tipo: #d97706; }
+    .course-card.is-done { background: #f6faf7; }
+    .course-card.is-done .card-name { color: #64748b; }
+    .course-card.is-dragged { opacity: 0.45; transform: scale(0.97); }
+    .card-grip { opacity: 0; transition: opacity 0.15s; }
+    .course-card:hover .card-grip, .course-card:focus-within .card-grip { opacity: 1; }
+    .status-toggle {
+      display: inline-grid; place-items: center; flex-shrink: 0;
+      width: 1.5rem; height: 1.5rem; border-radius: 999px;
+      background: #fff; border: 2px solid #cbd5e1; color: transparent;
+      transition: background-color 0.15s, border-color 0.15s, color 0.15s, transform 0.15s;
+    }
+    .status-toggle:hover { border-color: #16a34a; color: #16a34a; }
+    .status-toggle:active { transform: scale(0.92); }
+    .status-toggle.is-done { background: #16a34a; border-color: #16a34a; color: #fff; }
+    .status-toggle.is-done:hover { background: #15803d; border-color: #15803d; color: #fff; }
+
+    /* ---------- Modals ---------- */
     .modal-fade-enter-active, .modal-fade-leave-active {
       transition: opacity 0.15s ease;
     }
