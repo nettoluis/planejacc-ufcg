@@ -13,6 +13,11 @@ const REPO = 'repo';
 
 const isInRepo = (course) => course.customSem === null || course.customSem === undefined;
 
+// The two "Atividades Complementares" disciplines (Flexíveis / Extensão)
+// aren't planned on the board: they're integralized through the "Horas
+// Complementares" tab and only listed in the Disciplinas tab.
+const isOnBoard = (course) => course.tipo !== 'Complementar';
+
 export function useCourses() {
   const { showModal } = useModal();
 
@@ -48,7 +53,7 @@ export function useCourses() {
       }
     });
 
-    courses.push(...loaded);
+    courses.push(...loaded.filter(isOnBoard));
     fetchError.value = offline;
     isLoading.value = false;
 
@@ -166,7 +171,7 @@ export function useCourses() {
     let opt = 0;
     courses.forEach((c) => {
       if (c.status === 'Concluída') {
-        if (c.tipo === 'Obrigatória' || c.tipo === 'Complementar' || c.tipo === 'TCC') req += c.cr;
+        if (c.tipo === 'Obrigatória' || c.tipo === 'TCC') req += c.cr;
         if (c.tipo === 'Optativa') opt += c.cr;
       }
     });

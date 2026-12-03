@@ -9,12 +9,10 @@ const EQUIVALENCIAS_TAB = 'equivalências';
 // tied to a period, not individual named courses — they're not displayed.
 const PLACEHOLDER_ELECTIVE_RE = /^optativa\s+\d+$/i;
 
-// "ATIVIDADES COMPLEMENTARES FLEXIVEIS" / "...DE EXTENSAO" ARE shown as
-// regular course cards: the official academic system integralizes
-// complementary/flexible hours as two distinct disciplines, exactly like
-// this sheet models them. The "Horas Complementares" tab is the tool for
-// accumulating toward each one's minimum; marking the corresponding
-// discipline card Concluída is what actually integralizes the credits.
+// "ATIVIDADES COMPLEMENTARES FLEXIVEIS" / "...DE EXTENSAO" are kept here
+// (they show up in the Disciplinas tab), but the Fluxograma board filters
+// them out — complementary/flexible hours are tracked in the "Horas
+// Complementares" tab instead (see useCourses.js).
 
 function parseCodes(field) {
   if (field === null || field === undefined) return [];

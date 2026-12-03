@@ -105,7 +105,7 @@ export const DesktopBoard = {
           <span class="hidden lg:inline text-slate-300 dark:text-slate-600">|</span>
           <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-white dark:bg-slate-900 border-l-4 border-brand-900 dark:border-brand-400 border-y border-r border-slate-200 dark:border-slate-600"></span>Obrigatória</span>
           <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-white dark:bg-slate-900 border-l-4 border-tipo-optativa dark:border-violet-400 border-y border-r border-slate-200 dark:border-slate-600"></span>Optativa</span>
-          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-white dark:bg-slate-900 border-l-4 border-tipo-complementar dark:border-amber-500 border-y border-r border-slate-200 dark:border-slate-600"></span>Complementar / TCC</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-white dark:bg-slate-900 border-l-4 border-tipo-complementar dark:border-amber-500 border-y border-r border-slate-200 dark:border-slate-600"></span>TCC</span>
           <span class="hidden lg:inline text-slate-300 dark:text-slate-600">|</span>
           <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-white dark:bg-slate-900 ring-2 ring-blue-500"></span>Pré-requisito</span>
           <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-white dark:bg-slate-900 ring-2 ring-purple-500 dark:ring-purple-400"></span>Co-requisito</span>
