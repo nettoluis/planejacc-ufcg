@@ -57,18 +57,18 @@ export const MoveSheet = {
       >
         <div
           v-if="open && course"
-          class="fixed inset-x-0 bottom-0 z-50 flex flex-col max-h-[80vh] bg-white rounded-t-3xl shadow-2xl safe-bottom"
+          class="fixed inset-x-0 bottom-0 z-50 flex flex-col max-h-[80vh] bg-white dark:bg-slate-900 dark:shadow-black/50 rounded-t-3xl shadow-2xl safe-bottom"
           role="dialog"
           aria-modal="true"
           aria-labelledby="move-sheet-title"
         >
           <div class="flex justify-center pt-2">
-            <span class="h-1.5 w-10 rounded-full bg-gray-300" aria-hidden="true"></span>
+            <span class="h-1.5 w-10 rounded-full bg-gray-300 dark:bg-slate-600" aria-hidden="true"></span>
           </div>
 
           <div class="px-5 pt-3 pb-2">
-            <h2 id="move-sheet-title" class="text-lg font-bold text-brand-950 leading-snug">Mover disciplina</h2>
-            <p class="text-sm text-gray-600 truncate">{{ course.name }}</p>
+            <h2 id="move-sheet-title" class="text-lg font-bold text-brand-950 dark:text-slate-100 leading-snug">Mover disciplina</h2>
+            <p class="text-sm text-gray-600 dark:text-slate-400 truncate">{{ course.name }}</p>
           </div>
 
           <ul class="flex-1 overflow-y-auto px-4 pb-2 flex flex-col gap-2">
@@ -80,16 +80,16 @@ export const MoveSheet = {
                 :title="row.error || undefined"
                 class="w-full min-h-14 flex flex-col items-start justify-center gap-0.5 text-left rounded-xl border px-4 py-3 transition-colors"
                 :class="row.isCurrent
-                  ? 'border-brand-800 bg-brand-50 text-brand-950'
+                  ? 'border-brand-800 bg-brand-50 text-brand-950 dark:border-brand-400 dark:bg-brand-500/15 dark:text-slate-100'
                   : row.disabled
-                    ? 'border-gray-200 bg-gray-50 text-gray-400 cursor-not-allowed'
-                    : 'border-gray-300 bg-white text-gray-900 active:bg-brand-50'"
+                    ? 'border-gray-200 bg-gray-50 text-gray-400 cursor-not-allowed dark:border-slate-800 dark:bg-slate-900 dark:text-slate-500'
+                    : 'border-gray-300 bg-white text-gray-900 active:bg-brand-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:active:bg-brand-500/15'"
               >
                 <span class="flex w-full items-center justify-between gap-2 font-semibold">
                   <span>{{ row.label }}</span>
-                  <span v-if="row.isCurrent" class="text-xs font-semibold text-brand-800">atual</span>
+                  <span v-if="row.isCurrent" class="text-xs font-semibold text-brand-800 dark:text-brand-300">atual</span>
                 </span>
-                <span v-if="row.error" class="text-xs text-red-700 line-clamp-2">{{ row.error }}</span>
+                <span v-if="row.error" class="text-xs text-red-700 dark:text-red-300 line-clamp-2">{{ row.error }}</span>
               </button>
             </li>
           </ul>
@@ -98,7 +98,7 @@ export const MoveSheet = {
             <button
               type="button"
               @click="close"
-              class="w-full min-h-12 rounded-xl bg-gray-100 text-gray-800 font-semibold active:bg-gray-200"
+              class="w-full min-h-12 rounded-xl bg-gray-100 text-gray-800 font-semibold active:bg-gray-200 dark:bg-slate-800 dark:text-slate-200 dark:active:bg-slate-700"
             >Cancelar</button>
           </div>
         </div>
