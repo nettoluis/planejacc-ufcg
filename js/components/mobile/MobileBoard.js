@@ -136,13 +136,13 @@ export const MobileBoard = {
         label: 'Obrigatórios',
         value: store.stats.value.obrigatorio,
         target: CR_TARGET.obrigatorio,
-        bar: 'bg-brand-800',
+        bar: 'bg-brand-800 dark:bg-brand-400',
       },
       {
         label: 'Optativos',
         value: store.stats.value.optativo,
         target: CR_TARGET.optativo,
-        bar: 'bg-tipo-optativa',
+        bar: 'bg-tipo-optativa dark:bg-violet-400',
       },
     ].map((p) => ({ ...p, pct: Math.min(100, Math.round((p.value / p.target) * 100)) })));
 
@@ -177,26 +177,26 @@ export const MobileBoard = {
     <div class="flex flex-col gap-4 pb-6">
       <p
         v-if="isLoading"
-        class="text-sm text-brand-900 bg-brand-50 border border-brand-200 rounded-xl px-4 py-3"
+        class="text-sm text-brand-900 dark:text-brand-300 bg-brand-50 dark:bg-brand-500/15 border border-brand-200 dark:border-brand-400/30 rounded-xl px-4 py-3"
       >Sincronizando disciplinas com as fontes oficiais...</p>
       <p
         v-else-if="fetchError"
-        class="text-sm text-amber-900 bg-accent-50 border border-accent-200 rounded-xl px-4 py-3"
+        class="text-sm text-amber-900 dark:text-amber-200 bg-accent-50 dark:bg-amber-500/10 border border-accent-200 dark:border-amber-500/30 rounded-xl px-4 py-3"
       ><strong>Aviso:</strong> Não foi possível sincronizar com as fontes externas. O currículo do snapshot offline foi carregado.</p>
 
-      <section class="bg-white rounded-2xl shadow-sm p-4 flex flex-col gap-3">
+      <section class="bg-white dark:bg-slate-900 dark:shadow-black/30 rounded-2xl shadow-sm p-4 flex flex-col gap-3">
         <div v-for="p in progress" :key="p.label">
           <div class="flex items-baseline justify-between mb-1.5">
-            <span class="text-sm font-semibold text-gray-800">{{ p.label }}</span>
-            <span class="text-sm tabular-nums text-gray-500">{{ p.value }}/{{ p.target }} cr</span>
+            <span class="text-sm font-semibold text-gray-800 dark:text-slate-100">{{ p.label }}</span>
+            <span class="text-sm tabular-nums text-gray-500 dark:text-slate-400">{{ p.value }}/{{ p.target }} cr</span>
           </div>
-          <div class="h-2.5 rounded-full bg-gray-200 overflow-hidden" role="progressbar" :aria-valuenow="p.value" :aria-valuemax="p.target">
+          <div class="h-2.5 rounded-full bg-gray-200 dark:bg-slate-700 overflow-hidden" role="progressbar" :aria-valuenow="p.value" :aria-valuemax="p.target">
             <div class="h-full rounded-full transition-all duration-300" :class="p.bar" :style="{ width: p.pct + '%' }"></div>
           </div>
         </div>
       </section>
 
-      <nav class="sticky top-0 z-10 -mx-4 px-4 py-2 bg-gray-100" aria-label="Períodos">
+      <nav class="sticky top-0 z-10 -mx-4 px-4 py-2 bg-gray-100 dark:bg-[#0b1120]" aria-label="Períodos">
         <div class="flex items-center gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           <button
             v-for="sem in realSems"
@@ -206,7 +206,7 @@ export const MobileBoard = {
             @click="goTo(sem)"
             :aria-current="sem === activeSem ? 'true' : null"
             class="shrink-0 min-h-11 px-4 rounded-full border text-sm font-semibold tabular-nums transition-colors"
-            :class="sem === activeSem ? 'bg-brand-900 border-brand-900 text-white' : 'bg-white border-gray-300 text-gray-700 active:bg-gray-100'"
+            :class="sem === activeSem ? 'bg-brand-900 border-brand-900 text-white dark:bg-brand-600 dark:border-brand-600' : 'bg-white border-gray-300 text-gray-700 active:bg-gray-100 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-200 dark:active:bg-slate-700'"
           >
             {{ sem }}º
             <span class="ml-1 text-xs font-medium opacity-70">{{ getCoursesBySem(sem).length }}</span>
@@ -225,7 +225,7 @@ export const MobileBoard = {
             @click="goTo(repoColumn)"
             :aria-current="activeSem === repoColumn ? 'true' : null"
             class="shrink-0 min-h-11 px-4 rounded-full border text-sm font-semibold transition-colors"
-            :class="activeSem === repoColumn ? 'bg-brand-900 border-brand-900 text-white' : 'bg-white border-gray-300 text-gray-700 active:bg-gray-100'"
+            :class="activeSem === repoColumn ? 'bg-brand-900 border-brand-900 text-white dark:bg-brand-600 dark:border-brand-600' : 'bg-white border-gray-300 text-gray-700 active:bg-gray-100 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-200 dark:active:bg-slate-700'"
           >
             Optativas
             <span class="ml-1 text-xs font-medium opacity-70">{{ getCoursesBySem(repoColumn).length }}</span>
@@ -235,13 +235,13 @@ export const MobileBoard = {
 
       <header class="flex items-start justify-between gap-3">
         <div class="min-w-0">
-          <h2 class="text-xl font-bold text-brand-950 leading-tight">{{ periodLabel(activeSem) }}</h2>
-          <p class="text-sm text-gray-500 tabular-nums">{{ getSemesterCredits(activeSem) }} créditos</p>
+          <h2 class="text-xl font-bold text-brand-950 dark:text-slate-100 leading-tight">{{ periodLabel(activeSem) }}</h2>
+          <p class="text-sm text-gray-500 dark:text-slate-400 tabular-nums">{{ getSemesterCredits(activeSem) }} créditos</p>
         </div>
         <button
           type="button"
           @click="filterOpen = true"
-          class="relative shrink-0 min-h-11 px-4 rounded-xl border border-gray-300 bg-white text-sm font-semibold text-gray-800 active:bg-gray-100"
+          class="relative shrink-0 min-h-11 px-4 rounded-xl border border-gray-300 bg-white text-sm font-semibold text-gray-800 active:bg-gray-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:active:bg-slate-800"
         >
           Filtros
           <span
@@ -256,19 +256,19 @@ export const MobileBoard = {
           v-if="courses.length"
           type="button"
           @click="toggleSemesterConcluded(activeSem)"
-          class="min-h-11 px-4 rounded-xl border border-gray-300 bg-white text-sm font-semibold text-brand-800 active:bg-gray-100"
+          class="min-h-11 px-4 rounded-xl border border-gray-300 bg-white text-sm font-semibold text-brand-800 active:bg-gray-100 dark:border-slate-700 dark:bg-slate-900 dark:text-brand-300 dark:active:bg-slate-800"
         >{{ isSemesterConcluded(activeSem) ? 'Desmarcar tudo' : 'Marcar tudo' }}</button>
         <button
           v-if="activeSem !== repoColumn && isSemesterEmpty(activeSem)"
           type="button"
           @click="removePeriod"
-          class="min-h-11 px-4 rounded-xl border border-red-200 bg-white text-sm font-semibold text-red-700 active:bg-red-50"
+          class="min-h-11 px-4 rounded-xl border border-red-200 bg-white text-sm font-semibold text-red-700 active:bg-red-50 dark:border-red-500/30 dark:bg-slate-900 dark:text-red-300 dark:active:bg-red-500/10"
         >Remover período</button>
         <button
           type="button"
           @click="exportPlanMarkdown"
           :disabled="isLoading"
-          class="min-h-11 px-4 rounded-xl border border-gray-300 bg-white text-sm font-semibold text-brand-800 active:bg-gray-100 disabled:opacity-50"
+          class="min-h-11 px-4 rounded-xl border border-gray-300 bg-white text-sm font-semibold text-brand-800 active:bg-gray-100 disabled:opacity-50 dark:border-slate-700 dark:bg-slate-900 dark:text-brand-300 dark:active:bg-slate-800"
         >⬇ Baixar plano</button>
       </div>
 
@@ -291,9 +291,9 @@ export const MobileBoard = {
 
         <div
           v-if="!courses.length"
-          class="flex flex-col items-center gap-1 text-center text-gray-500 bg-white/60 border border-dashed border-gray-300 rounded-2xl px-6 py-10"
+          class="flex flex-col items-center gap-1 text-center text-gray-500 dark:text-slate-400 bg-white/60 dark:bg-slate-900/60 border border-dashed border-gray-300 dark:border-slate-700 rounded-2xl px-6 py-10"
         >
-          <p class="font-semibold text-gray-700">Nenhuma disciplina neste período</p>
+          <p class="font-semibold text-gray-700 dark:text-slate-300">Nenhuma disciplina neste período</p>
           <p v-if="activeFilterCount" class="text-sm">Ajuste os filtros para ver mais.</p>
         </div>
       </section>
@@ -316,7 +316,7 @@ export const MobileBoard = {
         <div
           v-if="toast"
           role="status"
-          class="fixed inset-x-4 bottom-24 z-40 flex items-center gap-3 bg-brand-950 text-white rounded-xl shadow-lg px-4 py-3"
+          class="fixed inset-x-4 bottom-24 z-40 flex items-center gap-3 bg-brand-950 dark:bg-slate-800 dark:ring-1 dark:ring-slate-700 text-white rounded-xl shadow-lg px-4 py-3"
         >
           <p class="flex-1 min-w-0 text-sm leading-snug">{{ toast.text }}</p>
           <button

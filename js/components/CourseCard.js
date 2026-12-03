@@ -56,13 +56,13 @@ export const CourseCard = {
 
         <div class="min-w-0 flex-1">
           <h3 class="card-name text-[13px] font-semibold leading-snug text-slate-800 break-words">{{ course.name }}</h3>
-          <p class="text-[11px] text-slate-500 mt-1 tabular-nums">
-            <span class="font-semibold text-slate-600">{{ course.id }}</span>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 tabular-nums">
+            <span class="font-semibold text-slate-600 dark:text-slate-300">{{ course.id }}</span>
             · {{ course.tipo }} · {{ course.cr }} cr · <span class="whitespace-nowrap">CH {{ course.ch }}</span>
           </p>
         </div>
 
-        <svg class="card-grip w-3.5 h-3.5 shrink-0 mt-1 text-slate-400" viewBox="0 0 10 16" fill="currentColor" aria-hidden="true">
+        <svg class="card-grip w-3.5 h-3.5 shrink-0 mt-1 text-slate-400 dark:text-slate-500" viewBox="0 0 10 16" fill="currentColor" aria-hidden="true">
           <circle cx="2.5" cy="2.5" r="1.4"></circle><circle cx="7.5" cy="2.5" r="1.4"></circle>
           <circle cx="2.5" cy="8" r="1.4"></circle><circle cx="7.5" cy="8" r="1.4"></circle>
           <circle cx="2.5" cy="13.5" r="1.4"></circle><circle cx="7.5" cy="13.5" r="1.4"></circle>
@@ -73,17 +73,17 @@ export const CourseCard = {
         <span
           v-for="trilha in course.trilhas"
           :key="trilha"
-          class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-violet-50 text-violet-700 border border-violet-100"
+          class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-violet-50 text-violet-700 border border-violet-100 dark:bg-violet-500/15 dark:text-violet-300 dark:border-violet-400/30"
         >
           {{ trilha }}
         </span>
       </div>
 
-      <p v-if="course.forecastTerms && course.forecastTerms.length" class="mt-2 pl-[34px] text-[11px] font-medium text-emerald-700">
+      <p v-if="course.forecastTerms && course.forecastTerms.length" class="mt-2 pl-[34px] text-[11px] font-medium text-emerald-700 dark:text-emerald-300">
         Previsão de oferta: {{ course.forecastTerms.join(', ') }}
       </p>
 
-      <p v-if="course.termsOffered && course.termsOffered.length" class="mt-1 pl-[34px] text-[10px] text-slate-400">
+      <p v-if="course.termsOffered && course.termsOffered.length" class="mt-1 pl-[34px] text-[10px] text-slate-400 dark:text-slate-500">
         Ofertada em: {{ course.termsOffered.slice(0, 3).join(', ') }}
       </p>
     </div>
