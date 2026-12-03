@@ -18,6 +18,14 @@ export const CourseCard = {
       if (this.highlight) return HIGHLIGHT_RING[this.highlight] || '';
       return '';
     },
+    isDone() {
+      return this.course.status === 'Concluída';
+    },
+    tipoKey() {
+      if (this.course.tipo === 'Obrigatória') return 'obrigatoria';
+      if (this.course.tipo === 'Optativa') return 'optativa';
+      return 'complementar';
+    },
   },
   template: `
     <div
@@ -27,61 +35,57 @@ export const CourseCard = {
       @click="$emit('open-details')"
       @mouseenter="$emit('hover-start')"
       @mouseleave="$emit('hover-end')"
-      class="relative p-3 rounded shadow-sm border transition-all duration-200 cursor-pointer active:cursor-grabbing hover:shadow-md"
+      class="course-card group shadow-sm hover:shadow-md"
       :class="[
-        {
-          'bg-white border-gray-300': course.status === 'Pendente',
-          'bg-green-50 border-green-300': course.status === 'Concluída',
-          'opacity-50 scale-95': isDragged
-        },
+        'course-card--' + tipoKey,
+        { 'is-done': isDone, 'is-dragged': isDragged },
         highlightClass
       ]"
     >
-      <div class="flex justify-between items-start mb-2">
-        <h3 class="font-bold text-sm leading-tight text-gray-800 pr-2">{{ course.name }}</h3>
-
+      <div class="flex items-start gap-2.5">
         <button
           @click.stop="$emit('cycle-status')"
-          class="shrink-0 text-[10px] uppercase tracking-wider font-bold px-2 py-1.5 rounded shadow-sm border transition-colors hover:brightness-95 flex items-center gap-1"
-          :class="{
-            'bg-gray-100 text-gray-600 border-gray-300': course.status === 'Pendente',
-            'bg-green-200 text-green-900 border-green-400': course.status === 'Concluída'
-          }"
-          title="Clique para mudar o status"
+          class="status-toggle mt-px"
+          :class="{ 'is-done': isDone }"
+          :title="isDone ? 'Concluída. Clique para marcar como pendente' : 'Pendente. Clique para marcar como concluída'"
+          :aria-label="isDone ? 'Marcar como pendente' : 'Marcar como concluída'"
+          :aria-pressed="isDone ? 'true' : 'false'"
         >
-          <span v-if="course.status === 'Pendente'">⏳ Pendente</span>
-          <span v-else>✅ Concluída</span>
+          <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
         </button>
+
+        <div class="min-w-0 flex-1">
+          <h3 class="card-name text-[13px] font-semibold leading-snug text-slate-800 break-words">{{ course.name }}</h3>
+          <p class="text-[11px] text-slate-500 mt-1 tabular-nums">
+            <span class="font-semibold text-slate-600">{{ course.id }}</span>
+            · {{ course.tipo }} · {{ course.cr }} cr · <span class="whitespace-nowrap">CH {{ course.ch }}</span>
+          </p>
+        </div>
+
+        <svg class="card-grip w-3.5 h-3.5 shrink-0 mt-1 text-slate-400" viewBox="0 0 10 16" fill="currentColor" aria-hidden="true">
+          <circle cx="2.5" cy="2.5" r="1.4"></circle><circle cx="7.5" cy="2.5" r="1.4"></circle>
+          <circle cx="2.5" cy="8" r="1.4"></circle><circle cx="7.5" cy="8" r="1.4"></circle>
+          <circle cx="2.5" cy="13.5" r="1.4"></circle><circle cx="7.5" cy="13.5" r="1.4"></circle>
+        </svg>
       </div>
 
-      <div class="text-xs text-gray-500 mb-2">
-        <span class="font-semibold text-gray-700">{{ course.id }}</span> | {{ course.tipo }} | {{ course.cr }} cr | CH: {{ course.ch }}
-      </div>
-
-      <div v-if="course.trilhas && course.trilhas.length" class="flex flex-wrap gap-1 mb-2">
+      <div v-if="course.trilhas && course.trilhas.length" class="flex flex-wrap gap-1 mt-2 pl-[34px]">
         <span
           v-for="trilha in course.trilhas"
           :key="trilha"
-          class="text-[10px] px-1.5 py-0.5 rounded bg-purple-100 text-purple-700 border border-purple-200 uppercase tracking-wide"
+          class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-violet-50 text-violet-700 border border-violet-100"
         >
           {{ trilha }}
         </span>
       </div>
 
-      <div v-if="course.forecastTerms && course.forecastTerms.length" class="text-[10px] text-emerald-700 mb-1">
+      <p v-if="course.forecastTerms && course.forecastTerms.length" class="mt-2 pl-[34px] text-[11px] font-medium text-emerald-700">
         Previsão de oferta: {{ course.forecastTerms.join(', ') }}
-      </div>
+      </p>
 
-      <div v-if="course.termsOffered && course.termsOffered.length" class="text-[10px] text-gray-400 mb-2">
+      <p v-if="course.termsOffered && course.termsOffered.length" class="mt-1 pl-[34px] text-[10px] text-slate-400">
         Ofertada em: {{ course.termsOffered.slice(0, 3).join(', ') }}
-      </div>
-
-      <div class="flex justify-start items-center mt-2 pt-2 border-t border-gray-200/50">
-        <span class="text-xs text-gray-400 pointer-events-none tracking-widest flex items-center gap-1">
-          <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
-          Arrastar
-        </span>
-      </div>
+      </p>
     </div>
   `,
 };
