@@ -76,7 +76,20 @@ disciplinas e acompanhe suas horas complementares, tudo no navegador, sem cadast
 ## 🧭 De onde vêm os dados
 
 O PlanejaCC não tem backend. Ao abrir a página, ele busca os dados do curso em fontes públicas e
-os junta no navegador.
+os junta no navegador:
+
+```mermaid
+flowchart LR
+    A["📊 Planilha da grade<br/><i>grade2023 + equivalências</i>"] --> M
+    B["📄 Disciplinas JSON<br/><i>ppc-2023-em-dados</i>"] --> M
+    C["📅 Plano de oferta<br/><i>CSV publicado</i>"] --> M
+    D["📝 Critérios de horas<br/><i>Google Docs</i>"] --> H
+    M(["courses.js<br/>junta as fontes"]) --> F["🗺️ Fluxograma"]
+    M --> G["📚 Disciplinas"]
+    H(["activities.js"]) --> I["⏱️ Horas Complementares"]
+    S[("💾 localStorage")] <--> F
+    S <--> I
+```
 
 | Fonte | O que fornece | Se falhar |
 |---|---|---|
